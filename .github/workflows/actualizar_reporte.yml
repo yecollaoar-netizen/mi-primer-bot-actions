@@ -32,6 +32,8 @@ jobs:
         run: pytest
 
       - name: Ejecutar script de actualización
+        env:
+          MI_CLAVE: ${{ secrets.API_KEY }}
         run: python main.py
 
       - name: Hacer commit y push de los cambios

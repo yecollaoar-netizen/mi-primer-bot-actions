@@ -24,6 +24,8 @@ def guardar_historial(ahora, btc, eth):
 
 def actualizar_readme():
     btc, eth = obtener_precios()
+    clave = os.environ.get("MI_CLAVE")
+    print("Clave recibida:", "sí" if clave else "no")
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     contenido = f"""# Monitor Automático de Criptomonedas

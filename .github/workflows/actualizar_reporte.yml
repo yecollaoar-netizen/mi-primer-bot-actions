@@ -28,6 +28,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Correr tests
+        run: pytest
+
       - name: Ejecutar script de actualización
         run: python main.py
 

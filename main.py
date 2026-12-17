@@ -1,3 +1,5 @@
+import csv
+import os
 import requests
 from datetime import datetime, timezone
 
@@ -9,6 +11,15 @@ def obtener_precios():
     btc = datos["bitcoin"]["usd"]
     eth = datos["ethereum"]["usd"]
     return btc, eth
+
+
+def guardar_historial(ahora, btc, eth):
+    existe = os.path.exists("historial.csv")
+    with open("historial.csv", "a", newline="", encoding="utf-8") as archivo:
+        escritor = csv.writer(archivo)
+        if not existe:
+            escritor.writerow(["fecha", "btc_usd", "eth_usd"])
+        escritor.writerow([ahora, btc, eth])
 
 
 def actualizar_readme():
@@ -30,7 +41,8 @@ Este repositorio se actualiza **automáticamente** usando **GitHub Actions** y P
     with open("README.md", "w", encoding="utf-8") as archivo:
         archivo.write(contenido)
 
-    print("README.md actualizado correctamente.")
+    guardar_historial(ahora, btc, eth)
+    print("README.md e historial.csv actualizados correctamente.")
 
 
 if __name__ == "__main__":

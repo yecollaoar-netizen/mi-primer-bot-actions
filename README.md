@@ -3,8 +3,8 @@
 Este repositorio se actualiza **automáticamente** usando **GitHub Actions** y Python.
 
 ### Cotización Actual
-* **Bitcoin (BTC):** `$47,786.00 USD`
-* **Ethereum (ETH):** `$1,526.10 USD`
+* **Bitcoin (BTC):** `$49,750.00 USD`
+* **Ethereum (ETH):** `$1,581.45 USD`
 
 ---
-*Última actualización automática: 2026-12-29 19:38:45 UTC*
+*Última actualización automática: 2026-12-30 23:31:16 UTC*
